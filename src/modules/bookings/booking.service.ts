@@ -10,42 +10,58 @@ const create_booking_into_db = async(payload: i_booking): Promise<i_booking> => 
     if(!event_id || !tickets_booked || tickets_booked <= 0) {
         throw new AppError(400, "Valid event_id and tickets_booked (> 0) are required");
     }
-
-    const find_event = await pool.query(`SELECT * FROM events WHERE id = $1` , [event_id])
-    const event = find_event.rows[0];
-
     if (!attendee_id) {
         throw new AppError(401, "Attendee ID is missing");
     }
 
-    if(!event) {
-        throw new AppError(404, "Event not found");
+    //1. Get dedicated client
+    const client = await pool.connect()
+
+    try{
+        //2. Transition start from here
+        await client.query("BEGIN")
+
+        //3. For lock the row when updating as if next req can see last update. 
+         const find_event = await client.query(`SELECT * FROM events WHERE id = $1 FOR UPDATE` , [event_id])
+        const event = find_event.rows[0];
+
+        if (!event) {
+          throw new AppError(404, "Event not found");
+        }
+
+        if (event.organizer_id === attendee_id) {
+         throw new AppError(403, "Organizer cannot book their own events");
+        }
+
+        if (event.available_seats < tickets_booked) {
+          throw new AppError(400, "Sold Out");
+        }
+        if (new Date(event.date) < new Date()) {
+          throw new AppError(400, "Event date has already passed");
+        }
+
+        const total_price = Number(event.price) * tickets_booked;
+
+        //4. When ticket booked then decrease the ticket quantity
+        await client.query(`UPDATE events SET available_seats  = available_seats - $1, updated_at = NOW() WHERE id = $2` , [tickets_booked, event_id])
+
+        // 5. Insert the booking record 
+        const result = await client.query(`INSERT INTO bookings (event_id, attendee_id, tickets_booked, total_price, status) VALUES($1, $2, $3, $4, 'confirmed') RETURNING *` , [event_id, attendee_id, tickets_booked, total_price])
+
+        //6. Permanently saved the data into DB
+        await client.query("COMMIT");
+        return result.rows[0];
+
+
+    }catch(error) {
+        await client.query("ROLLBACK");
+         throw new AppError(409, "Sorry, this event just sold out...");
+    }finally{
+        client.release();
     }
-    if(event.organizer_id === attendee_id) {
-        throw new AppError(400, "organizer can not create book their events  ")
-    }
-    if(event.available_seats < tickets_booked ) {
-        throw new AppError(400 , "Sold Out")
-    }
-    if(new Date(event.date) < new Date()) {
-        throw new AppError(400, "Event date has already passed")
-    }
+          
 
-
-    const total_price = Number(event.price) * tickets_booked;
-
-
-    await pool.query(`
-        UPDATE events SET available_seats = available_seats - $1,
-        updated_at = NOW() WHERE id = $2   
-        `, [tickets_booked, event_id])
-
-
-        const result = await pool.query(`INSERT INTO bookings (event_id, attendee_id, tickets_booked, total_price, status)
-     VALUES ($1, $2, $3, $4, 'confirmed')
-     RETURNING *` , [event_id, attendee_id, tickets_booked, total_price])
-
-         return result.rows[0];
+         
 }
 
 const get_user_booking_from_db = async(attendee_id: number) => {

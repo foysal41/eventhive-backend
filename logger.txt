@@ -268,3 +268,69 @@
  Method : PATCH | URL : /api/v1/bookings/1/cancel | Date: 29/11/2026 | Time: 9:43:30 PM
 
  Method : PATCH | URL : /api/v1/bookings/2/cancel | Date: 29/11/2026 | Time: 9:44:15 PM
+
+ Method : POST | URL : /api/v1/auth/login | Date: 30/11/2026 | Time: 7:33:02 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:34:53 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:35:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:43:04 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:49:40 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 7:49:40 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 8:24:35 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 8:24:35 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 8:27:36 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 8:27:36 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 8:31:07 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 8:31:07 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 8:36:50 PM
+
+ Method : POST | URL : /api/v1/bookings | Date: 30/11/2026 | Time: 8:36:50 PM
