@@ -55,7 +55,10 @@ const create_booking_into_db = async(payload: i_booking): Promise<i_booking> => 
 
     }catch(error) {
         await client.query("ROLLBACK");
-         throw new AppError(409, "Sorry, this event just sold out...");
+         if (error instanceof AppError) {
+            throw error; 
+        }
+        throw new AppError(500, "Something went wrong while booking");
     }finally{
         client.release();
     }
@@ -64,21 +67,34 @@ const create_booking_into_db = async(payload: i_booking): Promise<i_booking> => 
          
 }
 
-const get_user_booking_from_db = async(attendee_id: number) => {
+const get_user_booking_from_db = async (attendee_id: number) => {
+  const start = performance.now();
 
-    const find_attendee = await pool.query(`SELECT * FROM bookings WHERE attendee_id = $1 ORDER BY created_at DESC`, [attendee_id])
+  const result = await pool.query(
+    `SELECT 
+      b.id,
+      b.tickets_booked,
+      b.total_price,
+      b.status,
+      b.created_at AS create_at,
+      json_build_object(
+        'id', e.id,
+        'title', e.title,
+        'date', e.date,
+        'location', e.location
+      ) AS event
+    FROM bookings b
+    INNER JOIN events e ON b.event_id = e.id
+    WHERE b.attendee_id = $1
+    ORDER BY b.created_at DESC`,
+    [attendee_id]
+  );
 
-    const booking = await Promise.all(find_attendee.rows.map(async(booking) => {
-        const event_res = await pool.query(`SELECT id, title, date, location FROM  events WHERE id = $1` , [booking.event_id])
+  const end = performance.now();
+  console.log(`[JOIN] Time: ${(end - start).toFixed(2)} ms`);
 
-         return {id: booking.id , event: event_res.rows[0], tickets_booked: booking.tickets_booked, total_price: booking.total_price, status: booking.status, create_at: booking.created_at}
-    }))
-
-    return booking
-
-
-   
-}
+  return result.rows;
+};
 
 const cancel_booking_in_db = async(booking_id: number, user_id: number)=> {
     const find_booking = await pool.query(`SELECT * FROM bookings WHERE id = $1` , [booking_id]);
