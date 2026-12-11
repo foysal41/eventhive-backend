@@ -8,7 +8,7 @@ import { i_event } from "./event.interface";
 const create_event_into_db = async(payload:i_event ): Promise<i_event>=>{
      const {title, description, category, date , location, total_seats, available_seats , price, organizer_id} = payload
 
-    if(!title || !date || !location || !total_seats){
+    if(!title || !date || !location || !total_seats || !price ||!category){
         throw new AppError(400, "Title, Date, Location, and total_seats are required")
     }
 
